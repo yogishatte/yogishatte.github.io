@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四季导航网站_春夏秋冬四季片单与纪录片合集_季节主题视频导航</title>
+<meta name="description" content="四季导航网站汇集春夏秋冬四季主题视频，收录季节片单、节气纪录片、季节限定综艺与旅行影像，提供分类入口、深度解析与更新动态，适合想看季节内容的人。">
+<meta name="keywords" content="四季片单,节气纪录片,季节限定综艺,春日影像,秋冬旅行视频">
+<style>
+:root{
+  --bg:#f6f4ee;
+  --bg-2:#efece2;
+  --panel:#ffffff;
+  --ink:#1e2a24;
+  --ink-2:#3d4a42;
+  --ink-3:#6b7770;
+  --line:#ddd8ca;
+  --line-2:#e8e4d8;
+  --brand:#1f6b4a;
+  --brand-2:#2e8b62;
+  --brand-soft:#e3f0e8;
+  --spring:#7bbf8a;
+  --summer:#e0a13c;
+  --autumn:#c96a3c;
+  --winter:#5d8fb5;
+  --accent:#b8442e;
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 1px 2px rgba(30,42,36,.05),0 8px 24px rgba(30,42,36,.06);
+  --shadow-sm:0 1px 2px rgba(30,42,36,.06);
+  --max:1330px;
+  --gap:22px;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.75;
+  letter-spacing:.01em;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0 0 .9em}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 .9em;padding-left:1.25em}
+li{margin-bottom:.35em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:4px}
+
+/* ---------- 吸顶公告条 ---------- */
+.notice-bar{
+  background:linear-gradient(90deg,#1f6b4a,#2e8b62 55%,#3f9c6f);
+  color:#eaf5ee;font-size:13px;letter-spacing:.02em;
+}
+.notice-bar .wrap{
+  max-width:var(--max);margin:0 auto;padding:8px 20px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.notice-bar .dot{
+  width:7px;height:7px;border-radius:50%;background:#ffd98a;flex:none;
+  box-shadow:0 0 0 3px rgba(255,217,138,.25);
+}
+.notice-bar b{font-weight:700;color:#fff}
+.notice-bar .notice-links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.notice-bar .notice-links a{color:#d6ecdd;border-bottom:1px solid transparent}
+.notice-bar .notice-links a:hover{color:#fff;border-bottom-color:#9ed0b4}
+
+/* ---------- 吸顶页头 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,244,238,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.header-inner{
+  max-width:var(--max);margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{width:40px;height:40px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:var(--serif);font-size:19.5px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.brand-sub{font-size:10.5px;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase}
+.main-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.main-nav a{
+  padding:6px 11px;border-radius:999px;font-size:14px;color:var(--ink-2);
+  border:1px solid transparent;transition:.15s;
+}
+.main-nav a:hover{background:var(--brand-soft);color:var(--brand);border-color:#cbe3d6}
+.header-search{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:5px 6px 5px 14px;box-shadow:var(--shadow-sm);
+}
+.header-search input{
+  border:0;background:transparent;font-size:13.5px;color:var(--ink);
+  width:170px;padding:4px 0;font-family:inherit;
+}
+.header-search input:focus{outline:none}
+.header-search button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;
+  padding:6px 14px;font-size:13px;cursor:pointer;
+}
+.header-search button:hover{background:var(--brand-2)}
+.search-feedback{
+  max-width:var(--max);margin:0 auto;padding:0 20px;
+  font-size:12.5px;color:var(--accent);display:none;
+}
+.search-feedback.show{display:block;padding-bottom:8px}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(1200px 320px at 82% -10%, rgba(123,191,138,.28), transparent 65%),
+    radial-gradient(900px 300px at 6% 110%, rgba(224,161,60,.20), transparent 60%),
+    linear-gradient(180deg,#f8f6f0,#f1eee4);
+}
+.hero-inner{
+  max-width:var(--max);margin:0 auto;padding:44px 20px 40px;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:40px;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.18em;color:var(--brand);
+  background:var(--brand-soft);border:1px solid #cbe3d6;
+  padding:5px 13px;border-radius:999px;margin-bottom:18px;
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(30px,4.4vw,48px);
+  letter-spacing:.02em;color:var(--ink);margin-bottom:16px;
+}
+.hero h1 .h1-dot{color:var(--brand-2)}
+.hero-desc{
+  font-size:15.5px;color:var(--ink-2);max-width:36em;margin-bottom:22px;
+}
+.hero-desc strong{color:var(--brand);font-weight:700}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.15s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(31,107,74,.22)}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-1px)}
+.btn-ghost{background:var(--panel);color:var(--ink-2);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);color:var(--brand)}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column;line-height:1.3}
+.hero-stats b{font-family:var(--serif);font-size:21px;color:var(--brand)}
+.hero-stats span{font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+
+.hero-visual{position:relative;min-height:320px}
+.hero-visual svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 30px rgba(30,42,36,.10))}
+.hero-badge{
+  position:absolute;right:2px;bottom:6px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:10px 14px;box-shadow:var(--shadow);font-size:12px;color:var(--ink-2);
+  display:flex;align-items:center;gap:9px;max-width:250px;
+}
+.hero-badge .sw{display:flex;gap:3px;flex:none}
+.hero-badge .sw i{width:9px;height:22px;border-radius:3px;display:block}
+
+/* ---------- 主布局：三栏门户 ---------- */
+.layout{
+  max-width:var(--max);margin:0 auto;padding:30px 20px 10px;
+  display:grid;
+  grid-template-columns:178px minmax(0,1fr) 250px;
+  gap:var(--gap);
+  align-items:start;
+}
+.layout > *{min-width:0}
+
+/* 左频道索引 */
+.channel-col{position:sticky;top:104px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);
+}
+.panel-pad{padding:16px 16px}
+.panel-title{
+  font-size:12px;letter-spacing:.16em;color:var(--ink-3);
+  text-transform:uppercase;margin-bottom:12px;font-weight:700;
+}
+.channel-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.channel-list a{
+  display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:var(--radius-sm);
+  font-size:13.8px;color:var(--ink-2);border-left:3px solid transparent;
+}
+.channel-list a:hover{background:var(--bg-2);color:var(--brand)}
+.channel-list a .ct{
+  margin-left:auto;font-size:11px;color:var(--ink-3);
+  background:var(--bg-2);border-radius:999px;padding:1px 7px;
+}
+.season-scale{
+  display:flex;height:6px;border-radius:999px;overflow:hidden;margin-top:14px;
+}
+.season-scale i{flex:1}
+.season-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;font-size:11.5px;color:var(--ink-3)}
+.season-legend span{display:inline-flex;align-items:center;gap:4px}
+.season-legend span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+
+/* 主栏 */
+.main-col{display:flex;flex-direction:column;gap:26px}
+.side-col{display:flex;flex-direction:column;gap:18px;position:sticky;top:104px}
+
+.section-head{
+  display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px;
+}
+.section-head h2{
+  font-family:var(--serif);font-size:22px;letter-spacing:.02em;color:var(--ink);
+}
+.section-head .sub{font-size:12.8px;color:var(--ink-3);padding-bottom:3px}
+.section-head .count{
+  margin-left:auto;font-size:12px;color:var(--brand);
+  background:var(--brand-soft);border:1px solid #cbe3d6;border-radius:999px;padding:3px 11px;
+}
+.sec{padding-top:6px;scroll-margin-top:104px}
+.sec > .lead{font-size:14.2px;color:var(--ink-2);margin-bottom:16px;max-width:52em}
+
+/* 概览 */
+.overview{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;box-shadow:var(--shadow-sm);
+}
+.overview p{font-size:14.6px;color:var(--ink-2)}
+.overview .kw{color:var(--brand);font-weight:700}
+.overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.overview-grid div{
+  border:1px solid var(--line-2);border-radius:var(--radius-sm);
+  padding:10px 12px;background:var(--bg);
+}
+.overview-grid b{display:block;font-size:13px;color:var(--ink)}
+.overview-grid span{font-size:11.5px;color:var(--ink-3)}
+
+/* 精选卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:.16s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cbd9d0}
+.card-thumb{position:relative;aspect-ratio:4/3;background:var(--bg-2);overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover}
+.card-thumb .type{
+  position:absolute;left:9px;top:9px;font-size:11px;font-weight:700;
+  background:rgba(30,42,36,.78);color:#f4f8f5;border-radius:999px;padding:2px 9px;
+  letter-spacing:.04em;backdrop-filter:blur(3px);
+}
+.card-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:15px;line-height:1.45;color:var(--ink)}
+.card-body h3 a:hover{color:var(--brand)}
+.card-desc{font-size:12.8px;color:var(--ink-3);line-height:1.65;margin:0}
+.tagline{display:flex;flex-wrap:wrap;gap:5px}
+.tag{
+  font-size:11px;color:var(--brand);background:var(--brand-soft);
+  border-radius:5px;padding:1px 7px;border:1px solid #d3e8dd;
+}
+.tag.warm{color:var(--autumn);background:#fbeee7;border-color:#f0d7c9}
+.tag.cool{color:var(--winter);background:#eaf1f7;border-color:#d4e2ee}
+.card-meta{
+  margin-top:auto;display:flex;align-items:center;gap:10px;
+  font-size:11.5px;color:var(--ink-3);border-top:1px dashed var(--line-2);padding-top:9px;
+}
+.card-meta .score{color:var(--accent);font-weight:700;font-size:12.5px}
+.card-meta .hot{margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.card-meta .hot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--summer)}
+
+/* 最新更新：紧凑列表 */
+.update-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.update-list li{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:12px 4px;border-bottom:1px solid var(--line-2);
+}
+.update-list li:last-child{border-bottom:0}
+.update-list .time{
+  flex:none;width:62px;font-size:11.5px;color:var(--brand);font-weight:700;
+  letter-spacing:.02em;padding-top:2px;
+}
+.update-list .u-body{min-width:0}
+.update-list .u-body b{font-size:14px;color:var(--ink)}
+.update-list .u-body b a:hover{color:var(--brand)}
+.update-list .u-body p{font-size:12.8px;color:var(--ink-3);margin:2px 0 0}
+.upd-badge{
+  display:inline-block;font-size:10.5px;border-radius:4px;padding:0 6px;margin-left:7px;
+  vertical-align:1px;background:var(--bg-2);color:var(--ink-3);border:1px solid var(--line);
+}
+.upd-badge.new{background:#fbeee7;color:var(--autumn);border-color:#f0d7c9}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.cat{
+  display:flex;flex-direction:column;gap:3px;padding:13px 14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  transition:.15s;
+}
+.cat:hover{border-color:var(--brand-2);background:#fbfdfb;transform:translateY(-1px)}
+.cat b{font-size:14px;color:var(--ink)}
+.cat span{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.cat i{
+  display:block;width:20px;height:3px;border-radius:2px;margin-bottom:6px;
+  background:var(--c,var(--brand));
+}
+
+/* 深度解析 */
+.deep{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 26px;box-shadow:var(--shadow-sm);
+}
+.deep h2{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.deep .deep-lead{font-size:13.4px;color:var(--ink-3);margin-bottom:18px}
+.deep h3{
+  font-size:16px;color:var(--brand);margin:22px 0 8px;
+  padding-left:11px;border-left:4px solid var(--brand-2);
+}
+.deep h3:first-of-type{margin-top:6px}
+.deep p{font-size:14.4px;color:var(--ink-2)}
+.deep ul{font-size:14.2px;color:var(--ink-2)}
+.deep li b{color:var(--ink)}
+.compare{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0;
+}
+.compare > div{
+  border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px 14px;background:var(--bg);
+}
+.compare b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.compare span{font-size:12.6px;color:var(--ink-3);line-height:1.6}
+
+/* 体验指南 */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;counter-reset:step}
+.steps li{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px 16px 14px 48px;position:relative;font-size:13.6px;color:var(--ink-2);
+}
+.steps li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.steps b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+
+/* FAQ */
+.faq-wrap{display:flex;flex-direction:column;gap:9px}
+details.faq{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:0 16px;transition:.15s;
+}
+details.faq[open]{border-color:#c3ddce;box-shadow:var(--shadow-sm)}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:13px 26px 13px 0;position:relative;
+  font-size:14.2px;font-weight:700;color:var(--ink);
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";position:absolute;right:2px;top:11px;font-size:19px;color:var(--brand-2);
+  font-weight:400;line-height:1;
+}
+details.faq[open] summary::after{content:"–"}
+details.faq .faq-body{
+  font-size:13.6px;color:var(--ink-2);padding:0 0 14px;border-top:1px dashed var(--line-2);
+  padding-top:11px;
+}
+
+/* 评论 */
+.comment-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.comment-list li{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:13px 15px;margin:0;
+}
+.comment-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.avatar{
+  width:24px;height:24px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;color:#fff;letter-spacing:0;
+}
+.comment-head b{font-size:12.8px;color:var(--ink)}
+.comment-head .cm-time{margin-left:auto;font-size:11px;color:var(--ink-3)}
+.comment-list p{font-size:13px;color:var(--ink-2);line-height:1.65;margin:0}
+.comment-list p em{font-style:normal;color:var(--brand);font-weight:600}
+
+/* 资讯 */
+.news-list{display:flex;flex-direction:column;gap:0;list-style:none;margin:0;padding:0}
+.news-list li{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;
+  padding:13px 0;border-bottom:1px solid var(--line-2);align-items:start;
+}
+.news-list li:last-child{border-bottom:0}
+.news-list img{
+  width:96px;height:64px;object-fit:cover;border-radius:var(--radius-sm);
+  border:1px solid var(--line-2);
+}
+.news-list h3{font-size:14.2px;margin-bottom:3px}
+.news-list h3 a:hover{color:var(--brand)}
+.news-list .n-date{font-size:11.5px;color:var(--brand);letter-spacing:.02em;margin-bottom:2px;display:block}
+.news-list p{font-size:12.7px;color:var(--ink-3);margin:0;line-height:1.6}
+
+/* 相关推荐：标签索引 */
+.reco-tags{display:flex;flex-wrap:wrap;gap:8px}
+.reco-tags a{
+  font-size:13px;color:var(--ink-2);background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  transition:.15s;
+}
+.reco-tags a:hover{background:var(--brand-soft);border-color:#cbe3d6;color:var(--brand)}
+
+/* 榜单 */
+.rank-list{list-style:none;margin:0;padding:0;counter-reset:rank}
+.rank-list li{
+  display:flex;gap:11px;align-items:baseline;padding:9px 0;
+  border-bottom:1px dashed var(--line-2);font-size:13.6px;
+}
+.rank-list li:last-child{border-bottom:0}
+.rank-list li::before{
+  counter-increment:rank;content:counter(rank);
+  flex:none;width:20px;height:20px;border-radius:6px;background:var(--bg-2);
+  color:var(--ink-3);font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;align-self:center;
+}
+.rank-list li:nth-child(1)::before{background:var(--brand);color:#fff}
+.rank-list li:nth-child(2)::before{background:var(--brand-2);color:#fff}
+.rank-list li:nth-child(3)::before{background:#8cc3a5;color:#fff}
+.rank-list b{font-weight:600;color:var(--ink)}
+.rank-list .r-meta{margin-left:auto;font-size:11.5px;color:var(--ink-3);flex:none}
+
+/* 侧栏 */
+.side-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px;box-shadow:var(--shadow-sm);
+}
+.side-panel h3{
+  font-size:13px;letter-spacing:.1em;color:var(--ink);margin-bottom:11px;
+  padding-bottom:8px;border-bottom:1px solid var(--line-2);font-weight:700;
+}
+.side-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.side-list li{font-size:12.9px;color:var(--ink-2);display:flex;gap:7px;align-items:baseline;margin:0}
+.side-list li .num{
+  flex:none;width:16px;height:16px;border-radius:4px;background:var(--bg-2);
+  font-size:10.5px;color:var(--ink-3);display:flex;align-items:center;justify-content:center;
+  align-self:center;font-weight:700;
+}
+.side-list li:nth-child(-n+3) .num{background:var(--brand-soft);color:var(--brand)}
+.side-list li a:hover{color:var(--brand)}
+.side-list .s-hot{margin-left:auto;font-size:11px;color:var(--ink-3);flex:none}
+
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:5px;top:5px;bottom:5px;width:2px;background:var(--line);
+}
+.timeline li{position:relative;padding-left:20px;margin-bottom:12px;font-size:12.6px;color:var(--ink-2)}
+.timeline li:last-child{margin-bottom:0}
+.timeline li::before{
+  content:"";position:absolute;left:1px;top:6px;width:10px;height:10px;border-radius:50%;
+  background:var(--panel);border:2px solid var(--brand-2);
+}
+.timeline b{display:block;font-size:12.8px;color:var(--ink)}
+.timeline span{color:var(--ink-3);font-size:11.5px}
+
+.trust-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.trust-list li{
+  font-size:12.6px;color:var(--ink-2);background:var(--bg);
+  border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:8px 11px;
+}
+.trust-list b{color:var(--brand);display:block;font-size:12.4px}
+.trust-list span{color:var(--ink-3);font-size:11.5px}
+
+/* 页尾 */
+.site-footer{
+  margin-top:40px;background:#1c2a23;color:#c4d2c9;
+  border-top:4px solid var(--brand);
+}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;padding:38px 20px 22px;
+  display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.9fr));
+  gap:30px;
+}
+.footer-brand .brand-name{color:#f0f5f1}
+.footer-brand .brand-sub{color:#7d9488}
+.footer-brand p{font-size:13px;color:#9db1a6;margin-top:12px;max-width:26em;line-height:1.75}
+.footer-col h4{font-size:13px;color:#e8f1eb;letter-spacing:.1em;margin-bottom:11px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.footer-col a{font-size:13px;color:#a9bdb1}
+.footer-col a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid #2e4038;text-align:center;
+  padding:15px 20px;font-size:12px;color:#7f968a;line-height:1.9;
+}
+.footer-bottom .disc{color:#6d857a;font-size:11.5px}
+
+/* 无结果 */
+.no-result{
+  display:none;padding:26px;text-align:center;color:var(--ink-3);font-size:14px;
+  background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);
+}
+.no-result.show{display:block}
+
+/* 响应式 */
+@media (max-width:1180px){
+  .layout{grid-template-columns:160px minmax(0,1fr);}
+  .side-col{display:none;}
+}
+@media (max-width:1024px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .channel-col{position:static;top:auto}
+  .channel-list{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .channel-list a{border-left:0;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;background:var(--panel)}
+  .channel-list a .ct{display:none}
+  .season-scale,.season-legend{display:none}
+  .hero-inner{grid-template-columns:minmax(0,1fr);gap:26px}
+  .hero-visual{max-width:520px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-search{margin-left:0;order:5;width:100%}
+  .header-search input{width:100%}
+}
+@media (max-width:740px){
+  body{font-size:15px}
+  .header-inner{gap:12px;padding:10px 14px}
+  .main-nav{order:4;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .main-nav a{white-space:nowrap;font-size:13px}
+  .layout{padding:20px 14px 6px}
+  .card-grid{grid-template-columns:minmax(0,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comment-list{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .overview{padding:18px}
+  .deep{padding:18px}
+  .news-list li{grid-template-columns:74px minmax(0,1fr);gap:11px}
+  .news-list img{width:74px;height:52px}
+  .footer-inner{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 16px 18px}
+  .hero-inner{padding:30px 14px 28px}
+  .hero-stats{gap:20px}
+  .notice-bar .wrap{padding:7px 14px;font-size:12px}
+  .notice-bar .notice-links{margin-left:0;width:100%}
+  .update-list .time{width:54px;font-size:11px}
+  .sec{scroll-margin-top:132px}
+  .channel-col,.side-col{scroll-margin-top:132px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="notice-bar" id="notice">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <span>本周新增 <b>12 条</b> 季节片单：<b>《冬日山居食记》</b>首播、<b>「霜降」节气短片集</b>上线、秋季旅行影像补录 6 支</span>
+    <span class="notice-links">
+      <a href="#updates">查看更新</a>
+      <a href="#deep">四季内容解析</a>
+      <a href="#faq">常见问题</a>
+    </span>
+  </div>
+</div>
+
+<!-- 吸顶页头 -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="四季导航网站 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="四季导航图形标志：四象限环绕罗盘">
+        <circle cx="24" cy="24" r="21" fill="#f3f8f4" stroke="#1f6b4a" stroke-width="1.6"/>
+        <path d="M24 3.5A20.5 20.5 0 0 1 44.5 24H24Z" fill="#7bbf8a"/>
+        <path d="M44.5 24A20.5 20.5 0 0 1 24 44.5V24Z" fill="#e0a13c"/>
+        <path d="M24 44.5A20.5 20.5 0 0 1 3.5 24H24Z" fill="#c96a3c"/>
+        <path d="M3.5 24A20.5 20.5 0 0 1 24 3.5V24Z" fill="#5d8fb5"/>
+        <circle cx="24" cy="24" r="9.5" fill="#fffdf8" stroke="#1f6b4a" stroke-width="1.4"/>
+        <path d="M24 17.5l2.7 5.4 5.8.8-4.2 4.1 1 5.8L24 30.9l-5.3 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#1f6b4a" opacity=".9"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">四季导航网站</span>
+        <span class="brand-sub">SEASONS NAV</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主题导航">
+      <a href="#overview">四季概览</a>
+      <a href="#picks">季节片单</a>
+      <a href="#updates">更新动态</a>
+      <a href="#cats">分类入口</a>
+      <a href="#deep">内容解析</a>
+      <a href="#guide">观看路径</a>
+      <a href="#faq">问答</a>
+      <a href="#comments">评论</a>
+    </nav>
+    <form class="header-search" id="searchForm" role="search" onsubmit="return false;">
+      <label for="siteSearch" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索季节条目</label>
+      <input id="siteSearch" type="search" placeholder="搜条目、类型、节气…" autocomplete="off">
+      <button type="button" id="searchBtn">查找</button>
+    </form>
+  </div>
+  <div class="search-feedback" id="searchFeedback" role="status" aria-live="polite"></div>
+</header>
+
+<!-- 首屏 -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">春 · 夏 · 秋 · 冬　按季节找片子</span>
+      <h1>四季导航网站<span class="h1-dot">。</span></h1>
+      <p class="hero-desc">
+        按节气与季节索引的视频内容站：收录<strong>季节片单</strong>、节气纪录片、季节限定综艺、四季旅行影像与自然观察短片。
+        每个条目标注类型、时长与更新状态，附具体看点与评判依据，帮你在春分、夏至、霜降、冬至前后找到当下正合适的片子。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#picks">浏览季节片单</a>
+        <a class="btn btn-ghost" href="#cats">按分类筛选</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>248</b><span>在库条目</span></div>
+        <div><b>12</b><span>本周新增</span></div>
+        <div><b>24</b><span>节气专题</span></div>
+        <div><b>4</b><span>季节频道</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 520 360" role="img" aria-label="四季导航首屏视觉：四色季节环与节气刻度盘">
+        <defs>
+          <linearGradient id="gSpring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a9d8b4"/><stop offset="1" stop-color="#6fb183"/>
+          </linearGradient>
+          <linearGradient id="gSummer" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f0c877"/><stop offset="1" stop-color="#d9962f"/>
+          </linearGradient>
+          <linearGradient id="gAutumn" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e0a184"/><stop offset="1" stop-color="#bb5f34"/>
+          </linearGradient>
+          <linearGradient id="gWinter" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9dc0da"/><stop offset="1" stop-color="#4f82aa"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="520" height="360" rx="20" fill="#fffdf8"/>
+        <rect x="0" y="0" width="520" height="360" rx="20" fill="none" stroke="#e3ddcd" stroke-width="1.2"/>
+        <circle cx="260" cy="180" r="126" fill="none" stroke="#eeeadf" stroke-width="1"/>
+        <circle cx="260" cy="180" r="104" fill="none" stroke="#eeeadf" stroke-width="1" stroke-dasharray="3 6"/>
+        <g>
+          <path d="M260 180 L260 76 A104 104 0 0 1 364 180 Z" fill="url(#gSpring)" opacity=".92"/>
+          <path d="M260 180 L364 180 A104 104 0 0 1 260 284 Z" fill="url(#gSummer)" opacity=".92"/>
+          <path d="M260 180 L260 284 A104 104 0 0 1 156 180 Z" fill="url(#gAutumn)" opacity=".92"/>
+          <path d="M260 180 L156 180 A104 104 0 0 1 260 76 Z" fill="url(#gWinter)" opacity=".92"/>
+        </g>
+        <circle cx="260" cy="180" r="60" fill="#fffdf8" stroke="#e3ddcd" stroke-width="1.2"/>
+        <text x="260" y="172" text-anchor="middle" font-family="Songti SC, serif" font-size="20" fill="#1e2a24" font-weight="700">四季</text>
+        <text x="260" y="194" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="11" fill="#6b7770" letter-spacing="2">SEASONS</text>
+        <text x="306" y="112" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12" fill="#2d5c42" font-weight="700">春分</text>
+        <text x="330" y="252" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a5a12" font-weight="700">夏至</text>
+        <text x="188" y="252" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a3d1c" font-weight="700">霜降</text>
+        <text x="190" y="112" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12" fill="#2f5a7d" font-weight="700">冬至</text>
+        <g stroke="#cfc9b7" stroke-width="1">
+          <line x1="260" y1="60" x2="260" y2="70"/><line x1="380" y1="180" x2="370" y2="180"/>
+          <line x1="260" y1="300" x2="260" y2="290"/><line x1="140" y1="180" x2="150" y2="180"/>
+        </g>
+        <g font-family="PingFang SC, sans-serif" font-size="9.5" fill="#9aa79f" letter-spacing="1">
+          <text x="68" y="70">春 · 生长</text>
+          <text x="392" y="70">夏 · 盛放</text>
+          <text x="66" y="308">秋 · 收束</text>
+          <text x="392" y="308">冬 · 静藏</text>
+        </g>
+      </svg>
+      <div class="hero-badge">
+        <span class="sw" aria-hidden="true">
+          <i style="background:#7bbf8a"></i><i style="background:#e0a13c"></i>
+          <i style="background:#c96a3c"></i><i style="background:#5d8fb5"></i>
+        </span>
+        <span>当前节气：<b>小雪</b>　推荐「冬至」专题 6 部</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 三栏主布局 -->
+<div class="layout">
+
+  <!-- 左：频道索引 -->
+  <aside class="channel-col" id="channels" aria-label="频道索引">
+    <div class="panel panel-pad">
+      <div class="panel-title">季节频道</div>
+      <ul class="channel-list">
+        <li><a href="#picks">春日影像<span class="ct">62</span></a></li>
+        <li><a href="#picks">夏日影像<span class="ct">58</span></a></li>
+        <li><a href="#picks">秋日影像<span class="ct">71</span></a></li>
+        <li><a href="#picks">冬日影像<span class="ct">57</span></a></li>
+        <li><a href="#updates">节气纪录片<span class="ct">34</span></a></li>
+        <li><a href="#updates">季节限定综艺<span class="ct">21</span></a></li>
+        <li><a href="#cats">四季旅行影像<span class="ct">26</span></a></li>
+        <li><a href="#cats">自然观察短片<span class="ct">18</span></a></li>
+        <li><a href="#deep">饮食与食记<span class="ct">15</span></a></li>
+        <li><a href="#rank">榜单与时间线<span class="ct">—</span></a></li>
+      </ul>
+      <div class="season-scale" aria-hidden="true">
+        <i style="background:#7bbf8a"></i><i style="background:#e0a13c"></i>
+        <i style="background:#c96a3c"></i><i style="background:#5d8fb5"></i>
+      </div>
+      <div class="season-legend" aria-hidden="true">
+        <span style="--c:#7bbf8a">春</span>
+        <span style="--c:#e0a13c">夏</span>
+        <span style="--c:#c96a3c">秋</span>
+        <span style="--c:#5d8fb5">冬</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 中：主内容 -->
+  <main class="main-col">
+
+    <!-- 1 主题领域概览 -->
+    <section class="sec" id="overview">
+      <div class="section-head">
+        <h2>四季主题内容概览</h2>
+        <span class="sub">季节片单、节气纪录片与限定综艺的分布</span>
+      </div>
+      <div class="overview">
+        <p>
+          季节类视频大致分成四条主线。<b>季节片单</b>以单个季节为线索串起剧情片与纪录长片，比如春日里的校园题材、冬日里的山居食记；
+          <b>节气纪录片</b>把二十四节气拆成独立单元，用 15—45 分钟的篇幅讲一个时令物候、一种作物或一处地域；
+          <b>季节限定综艺</b>在固定季节拍摄，节奏慢、场景外露，常与民宿、露营、渔获、采摘绑定；
+          <b>四季旅行影像</b>与自然观察短片则更接近风光纪录，强调拍摄地的时间点，樱花前线、红叶前线、雪期与汛期都直接影响成片效果。
+        </p>
+        <p>
+          四季导航网站把这些内容按季节与节气重新排列，方便在特定时间点找对应片子。当下值得关注的方向有三个：
+          一是「小雪—冬至」区间集中上线的冬日食记与雪景纪录；二是霜降之后仍未收尾的秋季旅行影像补录；
+          三是跨年档常见的四季合辑，把同一机位在同一地点拍摄的四个季节剪成一支 20 分钟短片。
+          如果只想先看一部，从节气纪录片的单集切入最省时间；想看完整叙事，再考虑季节片单里的长片。
+        </p>
+        <div class="overview-grid">
+          <div><b>季节片单</b><span>按春夏秋冬归档的长片与剧集</span></div>
+          <div><b>节气纪录片</b><span>24 个节气，单个单元独立成篇</span></div>
+          <div><b>季节限定综艺</b><span>按拍摄季节标记，节奏偏慢</span></div>
+          <div><b>四季旅行影像</b><span>拍摄地＋时间点双维度索引</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 精选内容推荐 -->
+    <section class="sec" id="picks">
+      <div class="section-head">
+        <h2>精选季节片单</h2>
+        <span class="sub">九部当下可看的季节内容</span>
+        <span class="count">9 个条目</span>
+      </div>
+      <p class="lead">按季节排序，每部标注类型、时长与更新状态，看点写清具体拍什么，方便直接判断要不要花时间。</p>
+      <div class="card-grid">
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-chunri-xiaoyuan12/400/300" width="400" height="300" loading="lazy" alt="春日校园题材纪录长片《立春之后》封面，樱花与走廊">
+            <span class="type">春日影像</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《立春之后》</a></h3>
+            <p class="card-desc">跟拍江南一所中学的整个春季学期，从开学到毕业典礼，镜头基本停在同一间教室与一条樱花道，看节气如何改写日常作息。</p>
+            <div class="tagline">
+              <span class="tag">校园纪录</span><span class="tag">长片 96 分钟</span><span class="tag">已完结</span>
+            </div>
+            <div class="card-meta"><span class="score">8.7</span><span>2026-03 上线</span><span class="hot">热度 9.2k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-xiazhi-yuanye08/400/300" width="400" height="300" loading="lazy" alt="夏至田野题材综艺《夏至未晚》封面，稻田与傍晚灯光">
+            <span class="type">季节综艺</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《夏至未晚》第二季</a></h3>
+            <p class="card-desc">六位常驻在浙南山村过完整个夏天，主线是插秧、晒谷与一场夏夜露天放映，没有淘汰赛制，靠节气推进节奏。</p>
+            <div class="tagline">
+              <span class="tag warm">慢综艺</span><span class="tag">12 期</span><span class="tag">更新至第 9 期</span>
+            </div>
+            <div class="card-meta"><span class="score">8.4</span><span>每周五更新</span><span class="hot">热度 12.6k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-qiuri-hongye21/400/300" width="400" height="300" loading="lazy" alt="秋日红叶题材纪录片《霜降前后》封面，山谷层林尽染">
+            <span class="type">节气纪录</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《霜降前后》</a></h3>
+            <p class="card-desc">以霜降为分界，记录北方山谷从初霜到落叶的十八天，几乎全部用固定机位与延时，讲清楚一场降温如何改变整片林子。</p>
+            <div class="tagline">
+              <span class="tag warm">自然观察</span><span class="tag">单集 42 分钟</span><span class="tag">已完结</span>
+            </div>
+            <div class="card-meta"><span class="score">9.1</span><span>2026-10 上线</span><span class="hot">热度 15.3k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-dongri-shanju37/400/300" width="400" height="300" loading="lazy" alt="冬日山居食记封面，雪中木屋与灶台">
+            <span class="type">冬日影像</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《冬日山居食记》</a></h3>
+            <p class="card-desc">长白山脚下一间木屋，四集分别对应小雪、大雪、冬至与小寒，每集做两到三道当季菜，从腌菜到冻梨都有具体做法。</p>
+            <div class="tagline">
+              <span class="tag cool">食记</span><span class="tag">4 集</span><span class="tag">本周首播</span>
+            </div>
+            <div class="card-meta"><span class="score">8.9</span><span>2026-11-27 上线</span><span class="hot">热度 18.1k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-ershisi-jieqi55/400/300" width="400" height="300" loading="lazy" alt="二十四节气纪录片《一候一集》封面，田间刻度与农具">
+            <span class="type">节气纪录</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《一候一集》</a></h3>
+            <p class="card-desc">把二十四节气再拆成七十二候，每集 15 分钟讲一个物候变化，比如「蛰虫始振」「腐草为萤」，配同期声与农事记录。</p>
+            <div class="tagline">
+              <span class="tag">微纪录</span><span class="tag">72 集</span><span class="tag">更新至 58 集</span>
+            </div>
+            <div class="card-meta"><span class="score">9.3</span><span>每周双更</span><span class="hot">热度 21.4k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-siji-lvxing44/400/300" width="400" height="300" loading="lazy" alt="四季旅行影像《同一条公路的四个季节》封面，公路与四季山色">
+            <span class="type">旅行影像</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《同一条公路的四个季节》</a></h3>
+            <p class="card-desc">在川西一条 180 公里公路上，春、夏、秋、冬各走一遍，记录海拔与花期、雪期的对应关系，附拍摄月份与路况说明。</p>
+            <div class="tagline">
+              <span class="tag">公路纪录</span><span class="tag">4 集</span><span class="tag">已完结</span>
+            </div>
+            <div class="card-meta"><span class="score">8.6</span><span>2026-09 上线</span><span class="hot">热度 10.8k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-chunfen-huaxun66/400/300" width="400" height="300" loading="lazy" alt="春分花讯短片《春分花讯》封面，玉兰与城市街角">
+            <span class="type">春日影像</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《春分花讯》</a></h3>
+            <p class="card-desc">从春分起连续 30 天记录城市里 12 种花的开放顺序，玉兰、早樱、海棠、晚樱依次出现，适合对照本地花期观看。</p>
+            <div class="tagline">
+              <span class="tag">自然观察</span><span class="tag">单集 28 分钟</span><span class="tag">已完结</span>
+            </div>
+            <div class="card-meta"><span class="score">8.5</span><span>2026-03 上线</span><span class="hot">热度 8.7k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-xiaori-haibian73/400/300" width="400" height="300" loading="lazy" alt="夏日海边短片集《海边的十八个夜晚》封面，夜海与灯塔">
+            <span class="type">夏日影像</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《海边的十八个夜晚》</a></h3>
+            <p class="card-desc">夏至到立秋，同一片海滩的十八个夜晚，拍潮汐、渔火与夜间赶海的人，每集结尾标注当晚潮位与月相。</p>
+            <div class="tagline">
+              <span class="tag warm">短片集</span><span class="tag">18 集</span><span class="tag">已完结</span>
+            </div>
+            <div class="card-meta"><span class="score">8.8</span><span>2026-07 上线</span><span class="hot">热度 11.2k</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/siji-dongzhi-yangguang88/400/300" width="400" height="300" loading="lazy" alt="冬至专题《冬至的一线阳光》封面，冬日窗棂与光线">
+            <span class="type">冬至专题</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#picks">《冬至的一线阳光》</a></h3>
+            <p class="card-desc">六支短片围绕一年中白昼最短的一天展开，从建筑采光、日照时长到冬至饮食，逐一给出可验证的数据与实拍。</p>
+            <div class="tagline">
+              <span class="tag cool">专题合辑</span><span class="tag">6 支短片</span><span class="tag">即将上线</span>
+            </div>
+            <div class="card-meta"><span class="score">—</span><span>12-21 上线</span><span class="hot">预约 4.3k</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3 最新更新 -->
+    <section class="sec" id="updates">
+      <div class="section-head">
+        <h2>最新更新与热播动态</h2>
+        <span class="sub">按上线时间倒序，共 10 条</span>
+      </div>
+      <ul class="update-list">
+        <li>
+          <span class="time">11-29</span>
+          <div class="u-body">
+            <b><a href="#picks">《冬日山居食记》第 1 集上线</a></b><span class="upd-badge new">新</span>
+            <p>首集「小雪」发布，记录腌酸菜与第一场落雪，片尾附当季食材清单。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-28</span>
+          <div class="u-body">
+            <b><a href="#picks">《一候一集》更新至第 58 集「闭塞成冬」</a></b>
+            <p>讲小雪后地表封冻的物候变化，同期声收录了北方河谷的冰裂声。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-27</span>
+          <div class="u-body">
+            <b><a href="#cats">「霜降」节气短片集补录 6 支</a></b><span class="upd-badge new">新</span>
+            <p>新增江西、陕西、云南三地的初霜记录，补齐秋季节气专题的拍摄地索引。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-26</span>
+          <div class="u-body">
+            <b><a href="#picks">《夏至未晚》第二季第 9 期「晒谷」上线</a></b>
+            <p>本期主线是台风前的抢收，常驻嘉宾与村民一起完成三亩稻田的收晒。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-24</span>
+          <div class="u-body">
+            <b><a href="#deep">「四季合辑」新增《同一条公路的四个季节》导演版</a></b>
+            <p>补入未播出的春季路段，片长由 4 集扩展为 5 集，并附拍摄月份对照表。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-22</span>
+          <div class="u-body">
+            <b><a href="#cats">「节气纪录片」分类下新增「小寒—大寒」预告页</a></b>
+            <p>预告 2027 年 1 月上线的四支短片，主题分别为冰钓、腊味、冰灯与冬泳。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-20</span>
+          <div class="u-body">
+            <b><a href="#picks">《霜降前后》上线幕后机位说明</a></b>
+            <p>公开三个固定机位的参数与拍摄周期，方便对照成片理解延时段的时长。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-18</span>
+          <div class="u-body">
+            <b><a href="#rank">本周季节片单热度榜更新</a></b><span class="upd-badge">榜</span>
+            <p>《一候一集》连续三周居首，《冬日山居食记》首播即进入前三。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-16</span>
+          <div class="u-body">
+            <b><a href="#comments">社区讨论：季节限定综艺是否该按节气排播</a></b>
+            <p>讨论集中在慢综艺的播出节奏与拍摄季节是否必须一致，已有 240 余条回复。</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11-14</span>
+          <div class="u-body">
+            <b><a href="#cats">「四季旅行影像」新增雪期与花期对照工具</a></b>
+            <p>按拍摄地列出最佳拍摄月份，覆盖 18 条公路与山谷路线。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4 分类入口 -->
+    <section class="sec" id="cats">
+      <div class="section-head">
+        <h2>分类入口</h2>
+        <span class="sub">八个可直接检索的类别</span>
+      </div>
+      <div class="cat-grid">
+        <a class="cat" href="#picks" style="--c:#7bbf8a"><i></i><b>春日影像</b><span>花期、开学、春游题材</span></a>
+        <a class="cat" href="#picks" style="--c:#e0a13c"><i></i><b>夏日影像</b><span>海边、稻田、夏夜短片</span></a>
+        <a class="cat" href="#picks" style="--c:#c96a3c"><i></i><b>秋日影像</b><span>红叶、初霜、丰收纪录</span></a>
+        <a class="cat" href="#picks" style="--c:#5d8fb5"><i></i><b>冬日影像</b><span>雪景、食记、冬至专题</span></a>
+        <a class="cat" href="#updates" style="--c:#2e8b62"><i></i><b>节气纪录片</b><span>二十四节气独立单元</span></a>
+        <a class="cat" href="#updates" style="--c:#8a6bb5"><i></i><b>季节限定综艺</b><span>按拍摄季节标记的慢综艺</span></a>
+        <a class="cat" href="#deep" style="--c:#3f7f9c"><i></i><b>四季旅行影像</b><span>拍摄地与时间点双索引</span></a>
+        <a class="cat" href="#deep" style="--c:#b8442e"><i></i><b>饮食与食记</b><span>时令菜、腌渍与节令食俗</span></a>
+      </div>
+    </section>
+
+    <!-- 5 深度解析 -->
+    <section class="sec" id="deep">
+      <div class="deep">
+        <h2>四季内容的类型差异与判断维度</h2>
+        <p class="deep-lead">同样挂着「季节」标签，节气纪录片、季节限定综艺与四季旅行影像的观看成本和信息密度差别很大，选错类型比选错片更浪费时间。</p>
+
+        <h3>节气纪录片与季节片单：单元制与叙事制的分野</h3>
+        <p>
+          节气纪录片基本是单元制，一集讲一个物候或一处地域，前后不需要连续观看，适合碎片时间。
+          季节片单则更接近叙事制，把一整个季节当成时间容器，人物关系与情绪需要连续累积，跳集观看会丢失线索。
+          判断方法很直接：看条目是否标注「单集独立成篇」。标了就是单元制，可以从任意一集切入；
+          没标就要按顺序看，尤其是跟拍型长片，春季开学那几集往往是后面所有事件的前提。
+        </p>
+        <ul>
+          <li><b>单元制：</b>《一候一集》《霜降前后》，每集自足，适合先看最感兴趣的那一集。</li>
+          <li><b>叙事制：</b>《立春之后》《夏至未晚》，按时间推进，跳集会断线索。</li>
+          <li><b>混合制：</b>《同一条公路的四个季节》，四季可独立看，但四季合看才有对照价值。</li>
+        </ul>
+
+        <h3>季节限定综艺的「限定」到底限定了什么</h3>
+        <p>
+          限定通常指两个层面：拍摄时间限定在一段连续的季节窗口，播出节奏也尽量贴合真实节气。
+          前者决定了画面里能看到什么，后者影响观看体验。如果一个节目在夏天拍完却拖到冬天播，画面与当下季节错位，节奏感会明显打折。
+          比较时可以先看拍摄期与播出期是否重叠，再看是否按节气排期。以《夏至未晚》第二季为例，拍摄集中在六月到八月，播出从七月中旬开始每周五更新，基本与真实夏天同步，所以能看出作物真实的生长进度。
+        </p>
+        <div class="compare">
+          <div>
+            <b>拍摄期与播出期同步</b>
+            <span>画面与当下季节一致，能看到作物、花期、雪期的真实推进，适合当季追更。</span>
+          </div>
+          <div>
+            <b>拍摄期与播出期错位</b>
+            <span>更适合当资料片看，重点在场景与人物，不必强求与当下季节对应。</span>
+          </div>
+        </div>
+
+        <h3>四季旅行影像的评判维度：时间点比风景更重要</h3>
+        <p>
+          旅行影像最容易拍成风光合集，看不出时间信息。判断一部四季旅行影像值不值得看，主要看三点：
+          是否标注拍摄月份与具体日期、是否给出可复现的机位与路线、是否在同一地点做了跨季节对照。
+          满足前两点的片子可以当出行参考，满足第三点的片子才有真正的季节叙事价值。
+          反过来说，如果整片只有空镜与配乐、没有任何时间标注，观看价值就只剩氛围，优先级可以往后放。
+        </p>
+
+        <h3>时令食记的取舍：做法与节令必须同时成立</h3>
+        <p>
+          食记类内容常见的两个问题，一是只讲做法不讲为什么这个季节做，二是只讲节令不讲具体操作。
+          《冬日山居食记》第一集处理得比较完整：先说明小雪前后气温与白菜含水量的关系，再演示腌酸菜的盐比与压石重量，最后给出可对照的失败案例。
+          这类结构可以当作判断标准——凡是能同时回答「为什么现在做」和「具体怎么做」的，信息密度就够；只回答其中一个的，通常只是氛围片。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6 体验指南 -->
+    <section class="sec" id="guide">
+      <div class="section-head">
+        <h2>观看路径与投入判断</h2>
+        <span class="sub">先看什么、怎么比较、什么时候该放弃</span>
+      </div>
+      <ol class="steps">
+        <li>
+          <b>先定时间，再定片子</b>
+          按当下节气找对应条目。小雪到冬至之间优先看冬日食记与雪景纪录，画面与体感一致，代入感最强；反过来在盛夏看雪景片，观感会明显打折。
+        </li>
+        <li>
+          <b>用单集试水，再决定是否追完</b>
+          单元制纪录片先看一集 15—45 分钟的，能接受节奏再往后看；叙事制长片先看前两集，判断人物关系是否抓人，再决定是否投入完整季。
+        </li>
+        <li>
+          <b>比较同类条目时看三个硬指标</b>
+          看是否标注拍摄时间、是否有同期声、是否有可验证的具体信息（数据、做法、路线）。三项齐全的条目通常信息密度更高。
+        </li>
+        <li>
+          <b>给慢综艺留出正确预期</b>
+          季节限定综艺节奏偏慢，主线是日常而非冲突。如果想看强情节，这类内容大概率不合口味，不如直接换季节片单里的剧情长片。
+        </li>
+      </ol>
+    </section>
+
+    <!-- 7 FAQ -->
+    <section class="sec" id="faq">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <span class="sub">关于季节内容的六个高频疑问</span>
+      </div>
+      <div class="faq-wrap">
+        <details class="faq" open>
+          <summary>节气纪录片一般多久更新一次？</summary>
+          <div class="faq-body">
+            按节气走的纪录片通常每个节气更新一到两集，间隔约 15 天；像《一候一集》这种按七十二候拆分的，节奏更快，每周双更。
+            追更时按节气日历对时间最准，不必记固定星期。
+          </div>
+        </details>
+        <details class="faq">
+          <summary>季节片单和节气纪录片有什么区别？</summary>
+          <div class="faq-body">
+            最大差别在结构。季节片单以整个季节为容器讲人物与事件，需要连续观看；节气纪录片以单个节气或物候为单元，每集独立成篇，可以从任意一集切入。
+            前者看叙事，后者看信息。
+          </div>
+        </details>
+        <details class="faq">
+          <summary>第一次接触季节类内容，从哪部开始比较好？</summary>
+          <div class="faq-body">
+            建议从单集 30 分钟以内的节气纪录片入手，比如《霜降前后》或《春分花讯》，看完一集就能判断自己是否适应这类节奏。
+            如果更喜欢人物故事，再转《立春之后》这类跟拍长片。
+          </div>
+        </details>
+        <details class="faq">
+          <summary>季节限定综艺的「限定」具体指什么？</summary>
+          <div class="faq-body">
+            一般指拍摄周期限定在某个连续季节，且播出尽量贴合真实节气。有些节目拍摄与播出同步，画面里的作物和天气与当下一致；
+            有些则错位播出，更适合当资料片看。
+          </div>
+        </details>
+        <details class="faq">
+          <summary>四季旅行影像怎么判断值不值得当出行参考？</summary>
+          <div class="faq-body">
+            看三点：是否标注拍摄月份与日期、是否给出机位与路线、是否在同一地点做过跨季节对照。前两项齐全就可以当参考，
+            三项齐全是比较理想的季节旅行资料。
+          </div>
+        </details>
+        <details class="faq">
+          <summary>时令食记类的评判标准通常是什么？</summary>
+          <div class="faq-body">
+            看它是否同时回答两个问题：为什么这个节气要做这道菜，以及具体怎么做。只讲氛围或只讲步骤的，信息密度偏低；
+            能把气温、食材状态与操作细节串起来的，参考价值更高。
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8 用户评论 -->
+    <section class="sec" id="comments">
+      <div class="section-head">
+        <h2>用户评论</h2>
+        <span class="sub">14 条来自社区的观后反馈</span>
+        <span class="count">共 14 条</span>
+      </div>
+      <ul class="comment-list">
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#7bbf8a">林</span><b>林间小满</b><span class="cm-time">11-29</span></div>
+          <p>《冬日山居食记》第一集的腌菜段落很实在，盐比和压石重量都给了，比一般食记靠谱。<em>就是四集太短</em>，希望有第二季。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#e0a13c">陈</span><b>陈屿不熬夜</b><span class="cm-time">11-29</span></div>
+          <p>《一候一集》追到第 58 集了，每集 15 分钟正好通勤看。小雪那集的冰裂声录得很干净，戴耳机听很有现场感。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#5d8fb5">周</span><b>周野的相机</b><span class="cm-time">11-28</span></div>
+          <p>《霜降前后》的延时段落是我今年看过最好的自然观察素材，固定机位十八天不挪，看得出耐心。对比某些剪得很碎的风景片，差距明显。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#c96a3c">苏</span><b>苏木南</b><span class="cm-time">11-27</span></div>
+          <p>《夏至未晚》第二季节奏比第一季更慢，第九期晒谷那段几乎没什么冲突，但看着挺舒服。喜欢强情节的估计会觉得闷。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#8a6bb5">何</span><b>何处是秋</b><span class="cm-time">11-27</span></div>
+          <p>霜降短片集补录的江西那支不错，初霜打在瓦片上的画面很具体。就是拍摄地索引还不够细，希望能标到县一级。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#2e8b62">许</span><b>许一候</b><span class="cm-time">11-26</span></div>
+          <p>第一次看季节片单是从《春分花讯》开始的，30 天里 12 种花的顺序和我这边城市基本对得上，玉兰确实最早。这种可对照的内容很实用。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#b8442e">郑</span><b>郑北风</b><span class="cm-time">11-26</span></div>
+          <p>《同一条公路的四个季节》导演版补了春季路段，四季对照才完整。之前看四集版总觉得少了点什么，现在补上了。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#3f7f9c">吴</span><b>吴岸线</b><span class="cm-time">11-25</span></div>
+          <p>《海边的十八个夜晚》结尾标潮位和月相这个做法值得推广，看的时候能对上当晚真实的潮汐，比纯配乐风光片有意思多了。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#7bbf8a">赵</span><b>赵桥西</b><span class="cm-time">11-25</span></div>
+          <p>《立春之后》前两集有点慢，坚持到春游那段才进入状态。跟拍长片大概都这样，需要耐心。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#e0a13c">钱</span><b>钱小暑</b><span class="cm-time">11-24</span></div>
+          <p>感觉季节限定综艺这两年有点同质化，都是民宿加做饭，差别不大。《夏至未晚》靠插秧和晒谷稍微有点不一样，但也有限。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#5d8fb5">孙</span><b>孙见雪</b><span class="cm-time">11-24</span></div>
+          <p>冬至专题预告里的建筑采光那支很期待，一年里白昼最短的一天到底差多少，实拍加数据会比空谈节气有意思。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#c96a3c">李</span><b>李拾叶</b><span class="cm-time">11-23</span></div>
+          <p>分类入口做得清楚，直接点秋日影像就能看到红叶和初霜两类，不用在长列表里翻。<em>希望以后能按拍摄省份再筛一层</em>。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#8a6bb5">杨</span><b>杨半山</b><span class="cm-time">11-22</span></div>
+          <p>《一候一集》里「腐草为萤」那集信息量最大，把古人的观察误区和现代解释都讲清了，比单纯念节气名有料。</p>
+        </li>
+        <li>
+          <div class="comment-head"><span class="avatar" style="background:#2e8b62">冯</span><b>冯长夏</b><span class="cm-time">11-21</span></div>
+          <p>四季旅行影像新增的花期对照工具挺好用，按路线列出最佳月份，做行程时省了不少查资料的时间。数据来源能标一下就更好了。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 9 相关资讯 -->
+    <section class="sec" id="news">
+      <div class="section-head">
+        <h2>相关资讯</h2>
+        <span class="sub">季节内容领域的六条近期动态</span>
+      </div>
+      <ul class="news-list">
+        <li>
+          <img src="https://picsum.photos/seed/siji-news-dongzhi01/600/400" width="600" height="400" loading="lazy" alt="冬至专题短片集发布会现场，屏幕上播放冬日日照画面">
+          <div>
+            <span class="n-date">2026-11-28</span>
+            <h3><a href="#picks">冬至专题《冬至的一线阳光》定档 12 月 21 日</a></h3>
+            <p>六支短片分别聚焦建筑采光、日照时长、冬至饮食与夜间照明，全部采用实拍加实测数据的方式呈现。</p>
+          </div>
+        </li>
+        <li>
+          <img src="https://picsum.photos/seed/siji-news-jieqi02/600/400" width="600" height="400" loading="lazy" alt="节气纪录片研讨会现场，二十四节气图表投影">
+          <div>
+            <span class="n-date">2026-11-25</span>
+            <h3><a href="#updates">七十二候微纪录片成为节气内容新形态</a></h3>
+            <p>单集 15 分钟以内的物候短片在通勤场景中增长明显，多家制作方开始按候而非按节气排播。</p>
+          </div>
+        </li>
+        <li>
+          <img src="https://picsum.photos/seed/siji-news-shuangjiang03/600/400" width="600" height="400" loading="lazy" alt="霜降节气短片拍摄地，山谷初霜与落叶">
+          <div>
+            <span class="n-date">2026-11-22</span>
+            <h3><a href="#cats">霜降节气短片集补录三省初霜记录</a></h3>
+            <p>江西、陕西、云南三地素材补齐后，秋季节气专题的拍摄地覆盖从 9 个增至 12 个。</p>
+          </div>
+        </li>
+        <li>
+          <img src="https://picsum.photos/seed/siji-news-manzongyi04/600/400" width="600" height="400" loading="lazy" alt="季节限定综艺拍摄现场，稻田与摄制组">
+          <div>
+            <span class="n-date">2026-11-19</span>
+            <h3><a href="#comments">季节限定综艺排播节奏引发讨论</a></h3>
+            <p>社区讨论集中在拍摄季与播出季是否应当同步，支持同步的一方认为画面与当下季节对应才有代入感。</p>
+          </div>
+        </li>
+        <li>
+          <img src="https://picsum.photos/seed/siji-news-lvxing05/600/400" width="600" height="400" loading="lazy" alt="四季旅行影像拍摄地，川西公路与远山">
+          <div>
+            <span class="n-date">2026-11-16</span>
+            <h3><a href="#deep">四季旅行影像新增雪期与花期对照工具</a></h3>
+            <p>覆盖 18 条公路与山谷路线，按拍摄地列出最佳拍摄月份，并标注路况与海拔区间。</p>
+          </div>
+        </li>
+        <li>
+          <img src="https://picsum.photos/seed/siji-news-shipu06/600/400" width="600" height="400" loading="lazy" alt="时令食记拍摄现场，冬季灶台与腌菜坛">
+          <div>
+            <span class="n-date">2026-11-13</span>
+            <h3><a href="#picks">时令食记类内容开始标注食材产地与季节</a></h3>
+            <p>部分制作方在片尾加入食材产地与采收月份，观众可据此判断做法是否适用于本地当季食材。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 10 相关推荐 -->
+    <section class="sec" id="reco">
+      <div class="section-head">
+        <h2>相关推荐方向</h2>
+        <span class="sub">延伸的题材与具体条目</span>
+      </div>
+      <div class="reco-tags">
+        <a href="#picks">冬至饮食与日照纪录</a>
+        <a href="#picks">小寒大寒冰雪短片</a>
+        <a href="#picks">春日花期对照影像</a>
+        <a href="#picks">夏夜潮汐与赶海记录</a>
+        <a href="#picks">秋日初霜与落叶延时</a>
+        <a href="#deep">跨季节同机位合辑</a>
+        <a href="#cats">时令腌渍与发酵食记</a>
+        <a href="#deep">高原公路拍摄月份指南</a>
+      </div>
+    </section>
+
+    <!-- 11 补充板块：榜单 + 时间线 -->
+    <section class="sec" id="rank">
+      <div class="section-head">
+        <h2>本周季节片单热度榜</h2>
+        <span class="sub">按近七日在看人数排序</span>
+        <span class="count">TOP 8</span>
+      </div>
+      <ol class="rank-list">
+        <li><b>《一候一集》</b><span class="r-meta">在追 21.4k</span></li>
+        <li><b>《冬日山居食记》</b><span class="r-meta">在追 18.1k</span></li>
+        <li><b>《霜降前后》</b><span class="r-meta">在追 15.3k</span></li>
+        <li><b>《夏至未晚》第二季</b><span class="r-meta">在追 12.6k</span></li>
+        <li><b>《海边的十八个夜晚》</b><span class="r-meta">在追 11.2k</span></li>
+        <li><b>《同一条公路的四个季节》</b><span class="r-meta">在追 10.8k</span></li>
+        <li><b>《立春之后》</b><span class="r-meta">在追 9.2k</span></li>
+        <li><b>《春分花讯》</b><span class="r-meta">在追 8.7k</span></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- 右：辅助栏 -->
+  <aside class="side-col" id="side" aria-label="辅助信息">
+    <div class="side-panel">
+      <h3>节气热榜</h3>
+      <ul class="side-list">
+        <li><span class="num">1</span><a href="#picks">小雪·冬日山居食记</a><span class="s-hot">18.1k</span></li>
+        <li><span class="num">2</span><a href="#picks">冬至·一线阳光专题</a><span class="s-hot">4.3k</span></li>
+        <li><span class="num">3</span><a href="#picks">霜降·初霜延时纪录</a><span class="s-hot">15.3k</span></li>
+        <li><span class="num">4</span><a href="#picks">立冬·闭塞成冬一集</a><span class="s-hot">9.8k</span></li>
+        <li><span class="num">5</span><a href="#picks">夏至·海边十八夜</a><span class="s-hot">11.2k</span></li>
+        <li><span class="num">6</span><a href="#picks">春分·花讯三十天</a><span class="s-hot">8.7k</span></li>
+      </ul>
+    </div>
+
+    <div class="side-panel">
+      <h3>条目更新时间线</h3>
+      <ul class="timeline">
+        <li><b>12 月 21 日</b><span>冬至专题 6 支短片上线</span></li>
+        <li><b>12 月 7 日</b><span>《冬日山居食记》第 2 集「大雪」</span></li>
+        <li><b>12 月上旬</b><span>小寒—大寒预告页开放预约</span></li>
+        <li><b>11 月 29 日</b><span>霜降短片集补录完成</span></li>
+        <li><b>11 月 27 日</b><span>《冬日山居食记》首播</span></li>
+      </ul>
+    </div>
+
+    <div class="side-panel">
+      <h3>内容来源分层</h3>
+      <ul class="trust-list">
+        <li><b>实拍同期声</b><span>标注拍摄月份与地点，可信度最高</span></li>
+        <li><b>实测加数据</b><span>附日照时长、潮位、气温等可核对数据</span></li>
+        <li><b>氛围向合辑</b><span>无时间标注，适合当背景影像</span></li>
+      </ul>
+    </div>
+  </aside>
+
+</div>
+
+<div class="no-result" id="noResult">没有找到匹配的季节条目，试试「冬至」「食记」「霜降」等关键词。</div>
+
+<!-- 页尾 -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name" style="font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.04em">四季导航网站</span>
+      <span class="brand-sub" style="display:block;font-size:10.5px;letter-spacing:.22em;margin-top:4px">SEASONS NAV</span>
+      <p>按节气与季节索引的视频内容导航站，收录季节片单、节气纪录片、季节限定综艺与四季旅行影像，为每个时间点找到合适的片子。</p>
+    </div>
+    <div class="footer-col">
+      <h4>季节频道</h4>
+      <ul>
+        <li><a href="#picks">春日影像</a></li>
+        <li><a href="#picks">夏日影像</a></li>
+        <li><a href="#picks">秋日影像</a></li>
+        <li><a href="#picks">冬日影像</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>内容类型</h4>
+      <ul>
+        <li><a href="#updates">节气纪录片</a></li>
+        <li><a href="#updates">季节限定综艺</a></li>
+        <li><a href="#cats">四季旅行影像</a></li>
+        <li><a href="#deep">饮食与食记</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>使用与说明</h4>
+      <ul>
+        <li><a href="#deep">类型判断标准</a></li>
+        <li><a href="#guide">观看路径</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#rank">本周热度榜</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    条目热度、评分与更新时间为站内示例信息，用于辅助判断，不代表任何平台官方数据。<br>
+    <span class="disc">© 2026 四季导航网站　内容索引与社区评论版权归各自作者所有</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input = document.getElementById('siteSearch');
+  var btn = document.getElementById('searchBtn');
+  var feedback = document.getElementById('searchFeedback');
+  var noResult = document.getElementById('noResult');
+  var main = document.querySelector('.main-col');
+
+  function clearMarks(){
+    document.querySelectorAll('.search-hit').forEach(function(el){
+      var p = el.parentNode;
+      while(el.firstChild){p.insertBefore(el.firstChild, el);}
+      p.removeChild(el);
+      p.normalize();
+    });
+  }
+
+  function markIn(node, kw){
+    if(node.nodeType === 3){
+      var txt = node.nodeValue;
+      var idx = txt.toLowerCase().indexOf(kw);
+      if(idx < 0) return false;
+      var span = document.createElement('span');
+      span.className = 'search-hit';
+      span.style.background = '#ffe9a8';
+      span.textContent = txt.substr(idx, kw.length);
+      var rest = txt.substr(idx + kw.length);
+      var after = node.splitText(idx);
+      after.nodeValue = rest;
+      after.parentNode.insertBefore(span, after);
+      return true;
+    }
+    if(node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE'){
+      var kids = Array.prototype.slice.call(node.childNodes);
+      var hit = false;
+      kids.forEach(function(c){ if(markIn(c, kw)) hit = true; });
+      return hit;
+    }
+    return false;
+  }
+
+  function runSearch(){
+    var kw = (input.value || '').trim().toLowerCase();
+    clearMarks();
+    feedback.classList.remove('show');
+    noResult.classList.remove('show');
+    if(!kw){ return; }
+    var found = markIn(main, kw);
+    if(found){
+      feedback.textContent = '已高亮「' + kw + '」相关条目';
+      feedback.classList.add('show');
+      var first = main.querySelector('.search-hit');
+      if(first){
+        first.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }else{
+      noResult.classList.add('show');
+      feedback.textContent = '未找到与「' + kw + '」匹配的条目';
+      feedback.classList.add('show');
+    }
+  }
+
+  btn.addEventListener('click', runSearch);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+  });
+  input.addEventListener('input', function(){
+    if(!input.value.trim()){
+      clearMarks();
+      feedback.classList.remove('show');
+      noResult.classList.remove('show');
+    }
+  });
+})();
+</script>
+</body>
+              </html>
